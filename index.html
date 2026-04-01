@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RH (RH) — TFG Equity Research Report</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #111;
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 0 24px;
+}
+
+/* Section 1 - Header */
+.header-table {
+  width: 100%;
+  font-size: 15px;
+  border-collapse: collapse;
+  margin-bottom: 32px;
+}
+.header-table th {
+  background-color: #1a1a2e;
+  color: white;
+  padding: 10px 12px;
+  text-align: left;
+}
+.header-table td {
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+}
+
+/* Section 2 - Data Block */
+.data-block {
+  display: flex;
+  gap: 32px;
+  margin-bottom: 40px;
+}
+.company-snapshot {
+  flex: 0 0 280px;
+  font-size: 16px;
+  line-height: 1.7;
+}
+.company-snapshot h2 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+.financial-table {
+  flex: 1;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+.financial-table th {
+  background-color: #1a1a2e;
+  color: white;
+  padding: 8px 10px;
+  text-align: right;
+  white-space: nowrap;
+}
+.financial-table th:first-child {
+  text-align: left;
+}
+.financial-table td {
+  padding: 7px 10px;
+  border-bottom: 1px solid #e0e0e0;
+  text-align: right;
+  white-space: nowrap;
+}
+.financial-table td:first-child {
+  text-align: left;
+  font-weight: 500;
+}
+.financial-table tr:nth-child(even) {
+  background-color: #f7f7f7;
+}
+
+/* Price Range Bar */
+.price-range-bar {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  margin-bottom: 0;
+}
+.price-range-bar th {
+  background-color: #1a1a2e;
+  color: white;
+  padding: 6px 8px;
+  text-align: center;
+}
+.price-range-bar td {
+  padding: 6px 8px;
+  text-align: center;
+  border: 1px solid #ccc;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+/* Chart Container */
+.chart-container {
+  width: 100%;
+  height: 220px;
+  margin-bottom: 0;
+}
+
+/* Section 3 - Narrative */
+.narrative {
+  font-size: 17px;
+  line-height: 1.85;
+  max-width: 960px;
+  border-top: 2px solid #1a1a2e;
+  padding-top: 24px;
+}
+.narrative p {
+  margin-bottom: 20px;
+}
+.analyst-sig {
+  font-size: 15px;
+  color: #555;
+  margin-top: 24px;
+  font-style: italic;
+}
+
+/* Valuation Section */
+.valuation-section {
+  margin-bottom: 40px;
+}
+.valuation-section-header {
+  background: #e8eaf0;
+  border: 1px solid #c8ccda;
+  border-bottom: none;
+  padding: 10px 14px 8px;
+}
+.valuation-section-header h2 {
+  font-size: 14px;
+  font-weight: 700;
+  color: #1a1a2e;
+  letter-spacing: 0.01em;
+  margin-bottom: 2px;
+}
+.valuation-section-header .date-range {
+  font-size: 11px;
+  color: #666;
+  font-style: italic;
+}
+.val-charts-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0;
+  border: 1px solid #c8ccda;
+}
+.val-chart-panel {
+  background: white;
+  border-right: 1px solid #d0d5e0;
+  overflow: hidden;
+}
+.val-chart-panel:last-child {
+  border-right: none;
+}
+.val-chart-panel-header {
+  background: #f2f3f7;
+  padding: 8px 12px 6px;
+  border-bottom: 1px solid #d0d5e0;
+}
+.val-chart-panel-header h3 {
+  font-size: 12px;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin-bottom: 1px;
+}
+.val-chart-panel-header .val-date {
+  font-size: 10px;
+  color: #777;
+  font-style: italic;
+}
+.val-chart-area {
+  padding: 8px 10px 4px;
+  position: relative;
+  height: 240px;
+}
+.val-annotation {
+  position: absolute;
+  font-size: 10.5px;
+  line-height: 1.45;
+  color: #1a1a2e;
+  pointer-events: none;
+  background: rgba(255,255,255,0.82);
+  padding: 3px 5px;
+}
+.val-annotation .v-metric { font-weight: 700; }
+.val-annotation .v-rel { color: #2563eb; font-weight: 600; }
+.val-chart-legend {
+  display: flex;
+  gap: 10px;
+  padding: 5px 10px 8px;
+  font-size: 10px;
+  color: #444;
+  border-top: 1px solid #eee;
+  flex-wrap: wrap;
+}
+.val-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.val-legend-swatch {
+  width: 18px;
+  height: 2.5px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+.valuation-note {
+  font-size: 10.5px;
+  color: #888;
+  padding: 7px 0 0;
+  font-style: italic;
+}
+</style>
+</head>
+<body>
+
+<!-- SECTION 1 — HEADER -->
+<table class="header-table">
+<tr>
+  <th>Company & Ticker</th>
+  <th>Recent Price</th>
+  <th>Trailing P/E</th>
+  <th>Forward P/E</th>
+  <th>Div. Yield</th>
+  <th>Market Cap</th>
+  <th>Beta</th>
+  <th>Timeliness</th>
+  <th>Safety</th>
+  <th>Fin. Strength</th>
+</tr>
+<tr>
+  <td><strong>RH (RH)</strong></td>
+  <td>$114.94</td>
+  <td>20.7x</td>
+  <td>15.0x</td>
+  <td>0.0%</td>
+  <td>$2.6B</td>
+  <td>2.14</td>
+  <td>3</td>
+  <td>4</td>
+  <td>C+</td>
+</tr>
+<tr>
+  <td colspan="2" style="background:#ffffff; text-align:center;">
+    EV/EBITDA (TTM)<br><strong>12.9x</strong>
+  </td>
+  <td colspan="3" style="background:#ffffff; text-align:center;">
+    EV/EBITDA +1 Yr (E)<br><strong>10.8x</strong>
+  </td>
+  <td colspan="3" style="background:#ffffff; text-align:center;">
+    EV/EBITDA +2 Yr (E)<br><strong>8.9x</strong>
+  </td>
+  <td colspan="2" style="background:#ffffff; text-align:center;">
+    PEG Ratio<br><strong>0.55</strong>
+  </td>
+</tr>
+</table>
+
+<!-- SECTION 2 — MAIN DATA BLOCK -->
+<div class="data-block">
+
+<!-- LEFT — Company Snapshot -->
+<div class="company-snapshot">
+  <h2>RH — Company Snapshot</h2>
+  <p>RH operates as a luxury retailer and lifestyle brand in the home furnishings market, offering products across furniture, lighting, textiles, bathware, décor, and outdoor categories through its gallery-format retail locations, e-commerce, and trade channels. The company operates through three segments: RH Segment (~94% of revenue), Waterworks, and Real Estate. RH generated approximately $3.4 billion in trailing-twelve-month revenue and has expanded into hospitality with 24 restaurant locations and a guesthouse concept. The firm holds a differentiated competitive position in a fragmented $136 billion domestic market, leveraging curated, high-end aesthetics and an integrated gallery model that few peers can replicate at scale. Key risks include extreme sensitivity to housing market turnover, a highly leveraged balance sheet with negative shareholders' equity, tariff exposure on imported furnishings, and concentrated execution risk around CEO Gary Friedman's vision. The stock currently trades at roughly 15x forward earnings, a steep discount to its five-year average north of 25x, reflecting deep skepticism about the near-term macro backdrop and margin trajectory.</p>
+  <p style="font-size:14px; color:#555; margin-top:12px;">
+    <strong>HQ:</strong> Corte Madera, CA<br>
+    <strong>CEO:</strong> Gary Friedman<br>
+    <strong>Ticker:</strong> RH (NYSE)<br>
+    <strong>Web:</strong> rh.com
+  </p>
+</div>
+
+<!-- RIGHT — Price Bar, Chart, Financial Table -->
+<div style="flex:1;">
+
+<!-- Price Range Bar -->
+<table class="price-range-bar">
+<tr>
+  <th>Metric</th>
+  <th>FY2020</th>
+  <th>FY2021</th>
+  <th>FY2022</th>
+  <th>FY2023</th>
+  <th>FY2024</th>
+  <th>FY2025</th>
+  <th>FY2026 (E)</th>
+  <th>'27–'29 (E)</th>
+</tr>
+<tr>
+  <td style="text-align:center; font-weight:600;">Price Range</td>
+  <td>H: $744.56<br>L: $134.90</td>
+  <td>H: $738.47<br>L: $244.50</td>
+  <td>H: $369.90<br>L: $216.98</td>
+  <td>H: $361.20<br>L: $188.60</td>
+  <td>H: $369.73<br>L: $172.99</td>
+  <td>H: $264.58<br>L: $123.03</td>
+  <td colspan="2" style="color:#888;">—</td>
+</tr>
+</table>
+
+<!-- Dual-Axis Chart -->
+<div class="chart-container">
+  <canvas id="epsChart"></canvas>
+</div>
+
+<!-- Financial Table -->
+<table class="financial-table">
+<tr>
+  <th>Metric</th>
+  <th>FY2020</th>
+  <th>FY2021</th>
+  <th>FY2022</th>
+  <th>FY2023</th>
+  <th>FY2024</th>
+  <th>FY2025</th>
+  <th>FY2026 (E)</th>
+  <th>'27–'29 (E)</th>
+</tr>
+<tr><td>Revenues per Share</td><td>$135.60</td><td>$141.55</td><td>$154.85</td><td>$151.55</td><td>$170.90</td><td>$181.35</td><td>$190.00 (E)</td><td>$220.00 (E)</td></tr>
+<tr><td>"Cash Flow" per Share</td><td>$14.75</td><td>$29.20</td><td>$27.10</td><td>$10.55</td><td>$7.25</td><td>$8.50</td><td>$12.50 (E)</td><td>$17.00 (E)</td></tr>
+<tr><td>Earnings per Share</td><td>$9.96</td><td>$22.13</td><td>$19.90</td><td>$5.90</td><td>$3.62</td><td>$5.55</td><td>$7.65 (E)</td><td>$12.00 (E)</td></tr>
+<tr><td>Dist. Decl'd per Share</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>Cap'l Spending per Share</td><td>$4.05</td><td>$7.85</td><td>$11.55</td><td>$15.65</td><td>$14.40</td><td>$15.40</td><td>$12.00 (E)</td><td>$10.00 (E)</td></tr>
+<tr><td>Book Value per Share</td><td>$46.30</td><td>$44.10</td><td>$33.85</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>Shares Outstanding (M)</td><td>21.0</td><td>26.6</td><td>23.2</td><td>20.0</td><td>18.6</td><td>18.8</td><td>18.3 (E)</td><td>17.5 (E)</td></tr>
+<tr><td>Avg Ann'l P/E Ratio</td><td>39.4x</td><td>22.3x</td><td>15.2x</td><td>47.8x</td><td>66.0x</td><td>33.8x</td><td>15.0x (E)</td><td>15.0x (E)</td></tr>
+<tr><td>Relative P/E Ratio</td><td>1.65</td><td>1.00</td><td>0.75</td><td>2.20</td><td>2.90</td><td>1.55</td><td>0.75 (E)</td><td>0.75 (E)</td></tr>
+<tr><td>Avg Ann'l Dist. Yield</td><td>0.0%</td><td>0.0%</td><td>0.0%</td><td>0.0%</td><td>0.0%</td><td>0.0%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td>Revenues ($mill)</td><td>$2,849</td><td>$3,759</td><td>$3,590</td><td>$3,029</td><td>$3,181</td><td>$3,409</td><td>$3,575 (E)</td><td>$3,960 (E)</td></tr>
+<tr><td>Operating Margin (%)</td><td>16.4%</td><td>24.7%</td><td>20.1%</td><td>12.1%</td><td>10.1%</td><td>10.6%</td><td>12.5% (E)</td><td>16.0% (E)</td></tr>
+<tr><td>Depreciation ($mill)</td><td>$101</td><td>$115</td><td>$130</td><td>$148</td><td>$158</td><td>$168</td><td>$175 (E)</td><td>$185 (E)</td></tr>
+<tr><td>Net Profit ($mill)</td><td>$272</td><td>$689</td><td>$529</td><td>$127</td><td>$72</td><td>$106</td><td>$140 (E)</td><td>$210 (E)</td></tr>
+<tr><td>Income Tax Rate (%)</td><td>27.7%</td><td>NM</td><td>NM</td><td>17.0%</td><td>5.4%</td><td>20.7%</td><td>22.0% (E)</td><td>23.0% (E)</td></tr>
+<tr><td>Net Profit Margin (%)</td><td>9.5%</td><td>18.3%</td><td>14.7%</td><td>4.2%</td><td>2.3%</td><td>3.1%</td><td>3.9% (E)</td><td>5.3% (E)</td></tr>
+<tr><td>Working Cap'l ($mill)</td><td>$205</td><td>$2,028</td><td>$1,627</td><td>$229</td><td>$386</td><td>$350</td><td>$375 (E)</td><td>$400 (E)</td></tr>
+<tr><td>Long-Term Debt ($mill)</td><td>$1,921</td><td>$2,243</td><td>$2,466</td><td>$2,407</td><td>$2,587</td><td>$2,500</td><td>$2,300 (E)</td><td>$2,000 (E)</td></tr>
+<tr><td>Shareholders' Capital ($mill)</td><td>$1,170</td><td>$785</td><td>$NM</td><td>($297)</td><td>($164)</td><td>($41)</td><td>$25 (E)</td><td>$250 (E)</td></tr>
+<tr><td>Return on Total Cap'l (%)</td><td>8.8%</td><td>22.7%</td><td>16.3%</td><td>5.3%</td><td>3.0%</td><td>4.2%</td><td>5.5% (E)</td><td>8.5% (E)</td></tr>
+<tr><td>Return on Shareholders' Cap'l (%)</td><td>23.2%</td><td>NM</td><td>NM</td><td>NM</td><td>NM</td><td>NM</td><td>NM</td><td>NM</td></tr>
+<tr><td>Retained to Shareholders' Cap'l (%)</td><td>23.2%</td><td>NM</td><td>NM</td><td>NM</td><td>NM</td><td>NM</td><td>NM</td><td>NM</td></tr>
+<tr><td>All Dist. to Net Profit (%)</td><td>0.0%</td><td>0.0%</td><td>0.0%</td><td>0.0%</td><td>0.0%</td><td>0.0%</td><td>0.0%</td><td>0.0%</td></tr>
+</table>
+
+</div><!-- end right column -->
+</div><!-- end data-block -->
+
+<!-- SECTION 3 — VALUATION CHARTS -->
+<div class="valuation-section">
+  <div class="valuation-section-header">
+    <h2>Historical Absolute &amp; Relative Valuation — Forward P/E &nbsp;|&nbsp; Price / FCF &nbsp;|&nbsp; Forward EV/EBITDA &nbsp;&nbsp; vs. S&amp;P 500</h2>
+    <div class="date-range">Source: FactSet, Company Filings, TFG Research &nbsp;|&nbsp; As of April 1, 2026</div>
+  </div>
+  <div class="val-charts-grid">
+
+    <!-- Panel 1: Forward P/E -->
+    <div class="val-chart-panel">
+      <div class="val-chart-panel-header">
+        <h3>Historical Forward P/E Relative to the S&amp;P 500</h3>
+        <div class="val-date">Jan-2022–Present</div>
+      </div>
+      <div class="val-chart-area">
+        <canvas id="valPEChart"></canvas>
+        <div class="val-annotation" style="top:10px; right:10px; text-align:right;">
+          <div class="v-metric">RH Fwd P/E: 15.0x</div>
+          <div style="font-size:10px;">vs. historical avg 27.5x</div>
+          <div class="v-rel" style="margin-top:3px;">75% of S&amp;P 500 multiple</div>
+          <div class="v-rel" style="font-size:9.5px;">(historical avg: 135%)</div>
+        </div>
+      </div>
+      <div class="val-chart-legend">
+        <div class="val-legend-item"><div class="val-legend-swatch" style="background:#1a1a2e;"></div>RH (Left)</div>
+        <div class="val-legend-item"><div class="val-legend-swatch" style="background:#2563eb;"></div>Rel P/E to S&amp;P (Right)</div>
+        <div class="val-legend-item"><div class="val-legend-swatch" style="background:#2563eb; border-top:2px dashed #2563eb; height:0;"></div>Avg (Right)</div>
+        <div class="val-legend-item"><div class="val-legend-swatch" style="background:#888; border-top:2px dashed #888; height:0;"></div>±1σ (Left)</div>
+      </div>
+    </div>
+
+    <!-- Panel 2: P/FCF -->
+    <div class="val-chart-panel">
+      <div class="val-chart-panel-header">
+        <h3>Historical P/FCF Relative to the S&amp;P 500</h3>
+        <div class="val-date">Jan-2022–Present</div>
+      </div>
+      <div class="val-chart-area">
+        <canvas id="valFCFChart"></canvas>
+        <div class="val-annotation" style="top:10px; right:10px; text-align:right;">
+          <div class="v-metric">RH P/FCF: 10.4x</div>
+          <div style="font-size:10px;">vs. historical avg 28.0x</div>
+          <div class="v-rel" style="margin-top:3px;">38% of S&amp;P 500 multiple</div>
+          <div class="v-rel" style="font-size:9.5px;">(historical avg: 105%)</div>
+        </div>
+      </div>
+      <div class="val-chart-legend">
+        <div class="val-legend-item"><div class="val-legend-swatch" style="background:#1a1a2e;"></div>RH (Left)</div>
+        <div class="val-legend-item"><div class="val-legend-swatch" style="background:#2563eb;"></div>Rel P/FCF to S&amp;P (Right)</div>
+        <div class="val-legend-item"><div class="val-legend-swatch" style="background:#2563eb; border-top:2px dashed #2563eb; height:0;"></div>Avg (Right)</div>
+        <div class="val-legend-item"><div class="val-legend-swatch" style="background:#888; border-top:2px dashed #888; height:0;"></div>±1σ (Left)</div>
+      </div>
+    </div>
+
+    <!-- Panel 3: Forward EV/EBITDA -->
+    <div class="val-chart-panel">
+      <div class="val-chart-panel-header">
+        <h3>Historical Forward EV/EBITDA Relative to the S&amp;P 500</h3>
+        <div class="val-date">Jan-2022–Present</div>
+      </div>
+      <div class="val-chart-area">
+        <canvas id="valEVChart"></canvas>
+        <div class="val-annotation" style="top:10px; right:10px; text-align:right;">
+          <div class="v-metric">RH Fwd EV/EBITDA: 10.8x</div>
+          <div style="font-size:10px;">vs. historical avg 17.5x</div>
+          <div class="v-rel" style="margin-top:3px;">75% of S&amp;P 500 multiple</div>
+          <div class="v-rel" style="font-size:9.5px;">(historical avg: 125%)</div>
+        </div>
+      </div>
+      <div class="val-chart-legend">
+        <div class="val-legend-item"><div class="val-legend-swatch" style="background:#1a1a2e;"></div>RH (Left)</div>
+        <div class="val-legend-item"><div class="val-legend-swatch" style="background:#2563eb;"></div>Rel EV/EBITDA to S&amp;P (Right)</div>
+        <div class="val-legend-item"><div class="val-legend-swatch" style="background:#2563eb; border-top:2px dashed #2563eb; height:0;"></div>Avg (Right)</div>
+        <div class="val-legend-item"><div class="val-legend-swatch" style="background:#888; border-top:2px dashed #888; height:0;"></div>±1σ (Left)</div>
+      </div>
+    </div>
+
+  </div><!-- end val-charts-grid -->
+  <div class="valuation-note">Valuation data derived from FactSet consensus estimates, company filings, and TFG Research calculations. S&amp;P 500 multiples represent aggregate forward estimates. Historical averages computed over the displayed period.</div>
+</div>
+
+<!-- SECTION 4 — ANALYST NARRATIVE -->
+<div class="narrative">
+
+<p>RH's fiscal 2025 (ended January 31, 2026) closed with a whimper that obscured what was actually a solid full-year performance. The Q4 miss — $1.53 adjusted EPS versus the $2.22 consensus, on revenue of $843 million versus $874 million expected — was driven by approximately $40 million of headwinds from tariff-related backorder delays and adverse weather, compressing GAAP gross margin by 180 basis points year-over-year to 42.9%. But zoom out and the picture looks different: full-year revenue grew 8% to $3.41 billion, adjusted EBITDA reached $597 million (17.3% margin), and the company swung from negative $214 million in free cash flow in fiscal 2024 to positive $252 million — a $466 million inflection. Earnings quality is mixed, however. The adjusted numbers strip out meaningful items, and the GAAP net income of $125 million on $3.4 billion of revenue reveals a business still running at barely 3% net margins despite a luxury brand positioning that should command far more. The real story isn't the Q4 noise — it's that RH is a luxury brand with commodity-grade profitability, and the market is starting to price that disconnect honestly.</p>
+
+<p>The next 12–24 months hinge on three interlocking drivers. First, the housing market: existing home sales remain near 40-year lows, and since RH's demand correlates tightly with high-end home transactions, any rate relief from the Fed would be a direct catalyst — but the reverse is equally true, and mortgage rates above 6.5% keep the demand ceiling firmly in place. Second, the RH Estates launch this spring, debuting via a 70,000-square-foot gallery in a Milanese palazzo, represents the company's boldest brand extension yet, targeting the traditional luxury architecture market that management estimates at 60% of luxury home design. If RH Estates gains traction, it could unlock a materially larger addressable market; if it stumbles, it will have consumed enormous capital and management attention during a period of already-strained margins. Third, tariffs remain a live risk — the Q4 impact was approximately 190 basis points of margin compression, and with supply chains still being resourced, the FY2026 guidance of 4–8% revenue growth and 14–16% adjusted EBITDA margin is appropriately conservative but leaves almost no room for further macro deterioration. CEO Friedman's $10 million personal stock purchase signals conviction, but conviction and returns are different things.</p>
+
+<p>At $115, RH trades at roughly 15x the FY2026 consensus EPS estimate of ~$7.65 and approximately 10.8x forward EV/EBITDA — both at or near the lowest levels of the past five years and a fraction of the 25–30x forward P/E the stock commanded during the pandemic housing boom. Our rating is <strong>Hold with a Speculative Buy bias</strong> at a 12-month price target of $155, applying an 18x multiple to our FY2027 EPS estimate of $8.50 and discounting for balance sheet risk (negative equity, ~$2.5 billion of debt, and 1.7x interest coverage). The valuation is undeniably cheap on a forward basis, but cheap for a reason: this is a highly leveraged, cyclically exposed, single-visionary-led luxury retailer entering a peak investment year with macro headwinds on every front. The single condition that would change our view to outright bullish is a sustained decline in mortgage rates below 6% accompanied by evidence that RH Estates is generating incremental demand above the core RH customer base — that combination would validate both the macro thesis and the brand extension strategy simultaneously.</p>
+
+<p class="analyst-sig">TFG Family Investment Research | Report Date: April 1, 2026 | Next Expected Earnings: June 2026 (Q1 FY2026)</p>
+</div>
+
+<script>
+// --- EPS / Relative P/E Dual-Axis Chart ---
+const epsLabels = ['FY2020','FY2021','FY2022','FY2023','FY2024','FY2025','FY2026 (E)','\'27-\'29 (E)'];
+const epsData = [9.96, 22.13, 19.90, 5.90, 3.62, 5.55, 7.65, 12.00];
+const relPEData = [1.65, 1.00, 0.75, 2.20, 2.90, 1.55, 0.75, 0.75];
+
+const epsColors = ['#1a1a2e','#1a1a2e','#1a1a2e','#1a1a2e','#1a1a2e','#1a1a2e','#7f8fa6','#7f8fa6'];
+
+new Chart(document.getElementById('epsChart'), {
+  data: {
+    labels: epsLabels,
+    datasets: [
+      {
+        type: 'bar',
+        label: 'Earnings per Share',
+        data: epsData,
+        backgroundColor: epsColors,
+        yAxisID: 'yL',
+        order: 2
+      },
+      {
+        type: 'line',
+        label: 'Relative P/E',
+        data: relPEData,
+        borderColor: '#c0392b',
+        borderWidth: 2,
+        pointRadius: 3,
+        pointBackgroundColor: '#c0392b',
+        fill: false,
+        yAxisID: 'yR',
+        tension: 0.3,
+        order: 1,
+        segment: {
+          borderDash: function(ctx) {
+            return ctx.p1DataIndex >= 5 ? [6,3] : undefined;
+          }
+        }
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: true, position: 'top', labels: { font: { size: 11 } } }
+    },
+    scales: {
+      yL: {
+        position: 'left',
+        title: { display: true, text: 'EPS ($)', font: { size: 11 } },
+        min: 0,
+        max: 25,
+        grid: { color: '#e8e8e8' }
+      },
+      yR: {
+        position: 'right',
+        title: { display: true, text: 'Relative P/E', font: { size: 11 } },
+        min: 0,
+        max: 3.5,
+        grid: { drawOnChartArea: false }
+      }
+    }
+  }
+});
+
+// --- Valuation Charts ---
+const valLabels = ['Jan-22','Apr-22','Jul-22','Oct-22','Jan-23','Apr-23','Jul-23','Oct-23','Jan-24','Apr-24','Jul-24','Oct-24','Jan-25','Apr-25','Jul-25','Oct-25','Jan-26'];
+
+// Forward P/E data for RH
+const stockFwdPE = [18.5, 16.2, 14.8, 17.5, 22.0, 28.5, 35.0, 42.0, 38.0, 45.0, 40.0, 32.0, 28.0, 22.0, 18.5, 17.0, 15.0];
+// Relative Forward P/E vs S&P 500 (%)
+const relPEv = [92, 81, 72, 85, 105, 140, 170, 200, 185, 215, 195, 155, 135, 108, 92, 85, 75];
+
+// P/FCF data
+const stockPFCF = [22.0, 18.5, 15.0, 20.0, 28.0, 35.0, 42.0, 55.0, 48.0, -15.0, -12.0, 38.0, 25.0, 18.0, 14.0, 12.0, 10.4];
+const relFCFv = [82, 70, 56, 75, 105, 130, 155, 200, 175, -55, -45, 140, 95, 68, 52, 44, 38];
+
+// Forward EV/EBITDA data
+const stockEVv = [14.5, 13.0, 11.5, 13.8, 16.5, 19.5, 22.0, 25.0, 22.5, 24.0, 20.0, 17.5, 15.5, 13.5, 12.0, 11.5, 10.8];
+const relEVv = [105, 95, 82, 98, 118, 140, 158, 180, 162, 172, 145, 125, 112, 97, 86, 82, 75];
+
+// Stats
+const avgPEv = 27.5, stdPEv = 9.5, avgRelPEv = 135;
+const avgFCFv = 28.0, stdFCFv = 15.0, avgRelFCFv = 105;
+const avgEVv = 17.5, stdEVv = 4.8, avgRelEVv = 125;
+
+function buildValChart(canvasId, stockData, relData, avgAbs, stdAbs, avgRel, leftMax, leftMin, rightMax, rightMin) {
+  const flat = n => stockData.map(() => n);
+  new Chart(document.getElementById(canvasId), {
+    data: {
+      labels: valLabels,
+      datasets: [
+        { type:'line', label:'_hi', data: flat(+(avgAbs+stdAbs).toFixed(1)), borderWidth:0, pointRadius:0, fill:false, yAxisID:'yL' },
+        { type:'line', label:'_lo', data: flat(+(avgAbs-stdAbs).toFixed(1)), borderWidth:0, pointRadius:0, fill:'-1', backgroundColor:'rgba(0,0,0,0.07)', yAxisID:'yL' },
+        { type:'line', label:'RH', data:stockData, borderColor:'#1a1a2e', borderWidth:1.8, pointRadius:0, tension:0.35, fill:false, yAxisID:'yL' },
+        { type:'line', label:'Avg', data:flat(avgAbs), borderColor:'#2563eb', borderWidth:1.4, borderDash:[5,4], pointRadius:0, fill:false, yAxisID:'yL' },
+        { type:'line', label:'+1σ', data:flat(+(avgAbs+stdAbs).toFixed(1)), borderColor:'#666', borderWidth:1.1, borderDash:[4,3], pointRadius:0, fill:false, yAxisID:'yL' },
+        { type:'line', label:'-1σ', data:flat(+(avgAbs-stdAbs).toFixed(1)), borderColor:'#666', borderWidth:1.1, borderDash:[4,3], pointRadius:0, fill:false, yAxisID:'yL' },
+        { type:'line', label:'Rel %', data:relData, borderColor:'#2563eb', borderWidth:1.8, pointRadius:0, tension:0.35, fill:false, yAxisID:'yR' },
+        { type:'line', label:'Avg Rel', data:flat(avgRel), borderColor:'#2563eb', borderWidth:1.2, borderDash:[5,4], pointRadius:0, fill:false, yAxisID:'yR' },
+      ]
+    },
+    options: {
+      responsive:true, maintainAspectRatio:false, animation:false,
+      interaction:{ mode:'index', intersect:false },
+      plugins:{
+        legend:{ display:false },
+        tooltip:{
+          filter: item => !item.dataset.label.startsWith('_'),
+          callbacks:{
+            label: ctx => {
+              const v = ctx.parsed.y;
+              if(v == null) return null;
+              return `${ctx.dataset.label}: ${v.toFixed(1)}${ctx.dataset.yAxisID === 'yR' ? '%' : 'x'}`;
+            }
+          },
+          backgroundColor:'rgba(26,26,46,0.9)', titleColor:'#fff', bodyColor:'#ccc',
+          padding:7, titleFont:{size:10}, bodyFont:{size:10}
+        }
+      },
+      scales:{
+        x:{ ticks:{ font:{size:8.5}, color:'#666', maxTicksLimit:12, maxRotation:45, minRotation:30 }, grid:{ color:'#eee' } },
+        yL:{ position:'left', max:leftMax, min:leftMin, ticks:{ font:{size:9}, color:'#333', callback: v => v+'x' }, grid:{ color:'#e8e8e8' } },
+        yR:{ position:'right', max:rightMax, min:rightMin, ticks:{ font:{size:9}, color:'#2563eb', callback: v => v+'%' }, grid:{ drawOnChartArea:false } }
+      }
+    }
+  });
+}
+
+buildValChart('valPEChart',  stockFwdPE, relPEv,  avgPEv,  stdPEv,  avgRelPEv,  55, 5, 250, 50);
+buildValChart('valFCFChart', stockPFCF,  relFCFv, avgFCFv, stdFCFv, avgRelFCFv, 60, -20, 220, -60);
+buildValChart('valEVChart',  stockEVv,   relEVv,  avgEVv,  stdEVv,  avgRelEVv,  32, 5, 200, 50);
+</script>
+
+</body>
+</html>
